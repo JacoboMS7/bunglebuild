@@ -22,7 +22,7 @@ class Usuario
         $stm->execute();
         return $stm->fetchAll(PDO::FETCH_OBJ);
     }
-    function buscarID($id)
+    function buscarPorID($id)
     {
         $pdo = AccesoDB::getInstance()->conexion();
         $sql = "SELECT * FROM usuarios WHERE id = :id";
