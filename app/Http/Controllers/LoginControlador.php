@@ -3,8 +3,60 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Usuario;
 
 class LoginControlador extends Controller
 {
-    //
+    function mostrarFormulario()
+    {
+        session_start();
+        if ($this->restaurarSesion()) {
+            header('Location: ' . route('tareas.index'));
+            exit;
+        }
+        return view('login');
+    }
+    function login(Request $request)
+    {
+        session_start();
+        if ($this->restaurarSesion()) {
+            header('Location: ' . route('tareas.index'));
+            exit;
+        }
+        $usuario = $request->input('username');
+        $contrasena = $request->input('password');
+        $recuerdame = $request->has('recuerdame');
+        $loginCorrecto = (new Usuario)->login($usuario, $contrasena);
+        if (!$loginCorrecto) {
+            echo "login incorrecto";
+            exit;
+        }
+        $_SESSION['usuario_id'] = $loginCorrecto->id;
+        $_SESSION['usuario_nombre'] = $loginCorrecto->nombre;
+        $_SESSION['rol'] = $loginCorrecto->rol;
+        $duracion = 60 * 60 * 24 * 30;
+        if ($recuerdame) {
+            setcookie('loginCookie', $loginCorrecto->id, time() + $duracion, '/');
+            setcookie('usuario_recordado', $usuario, time() + $duracion, '/');
+        } else {
+            setcookie('loginCookie', '', time() - 3600, '/');
+            setcookie('usuario_recordado', '', time() - 3600, '/');
+        }
+        header('Location: ' . route('tareas.index'));
+        exit;
+    }
+    function restaurarSesion()
+    {
+        if (!isset($_SESSION['usuario_id']) && isset($_COOKIE['loginCookie'])) {
+            $idUsuario = $_COOKIE['loginCookie'];
+            $usuario = (new Usuario)->buscarPorId($idUsuario);
+            if ($usuario) {
+                $_SESSION['usuario_id'] = $usuario->id;
+                $_SESSION['usuario_nombre'] = $usuario->nombre;
+                $_SESSION['rol'] = $usuario->rol;
+                return true;
+            }
+        }
+        return isset($_SESSION['usuario_id']);
+    }
 }
