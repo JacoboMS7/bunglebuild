@@ -18,7 +18,8 @@ class Usuario
         $pdo = AccesoDB::getInstance()->conexion();
         $sql = "SELECT * FROM usuarios WHERE rol = :rol";
         $stm = $pdo->prepare($sql);
-        $stm->execute(["rol" => $rol]);
+        $stm->bindValue(":rol", $rol, PDO::PARAM_STR);
+        $stm->execute();
         return $stm->fetchAll(PDO::FETCH_OBJ);
     }
     function buscarID($id)
