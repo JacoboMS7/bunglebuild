@@ -1,7 +1,8 @@
 <div>
-    <span><a href="{{ route('tareas.index') }}">Todas</a></span>
+    <span><a href="{{ route('tareas.index', ['descripcion' => $descripcion]) }}">Todas</a></span>
     <br>
-    <span><a href="{{ route('tareas.index', ['pendientes' => 1]) }}">Pendientes</a></span>
+    <span><a
+            href="{{ route('tareas.index', ['pendientes' => 1, 'descripcion' => $descripcion]) }}">Pendientes</a></span>
     <br>
     @if (session('rol') === 'A')
         <span><a href="{{ route('tareas.create') }}">Nueva tarea</a></span>
