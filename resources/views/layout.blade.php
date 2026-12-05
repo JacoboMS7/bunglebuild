@@ -8,7 +8,16 @@
 </head>
 
 <body>
-    @yield("contenido")
+    @include('encabezado')
+    <aside>
+        @include("barraLateral")
+    </aside>
+    <main>
+        @yield("contenido")
+    </main>
+    <footer>
+        @include("piePagina")
+    </footer>
 </body>
 
 </html>

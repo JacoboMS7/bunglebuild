@@ -7,18 +7,20 @@ use App\Models\Tarea;
 
 class TareaControlador extends Controller
 {
-    public function listarTodas(Request $request)
+    function listarTodas(Request $request)
     {
         $porPagina = 10;
+        $descripcion = $request->query('descripcion');
         $soloPendientes = $request->boolean('pendientes');
-        $totalPaginas = max(1, (int) ceil((new Tarea())->contar($soloPendientes) / $porPagina));
+        $totalPaginas = max(1, (int) ceil((new Tarea())->contar($soloPendientes, $descripcion) / $porPagina));
         $pagina = min(max(1, (int) $request->query('pagina', 1)), $totalPaginas);
-        $tareas = (new Tarea())->listar($pagina, $porPagina, $soloPendientes);
+        $tareas = (new Tarea())->listar($pagina, $porPagina, $soloPendientes, $descripcion);
         return view('contenido', [
             'tareas' => $tareas,
             'pagina' => $pagina,
             'totalPaginas' => $totalPaginas,
             'soloPendientes' => $soloPendientes,
+            'descripcion' => $descripcion,
         ]);
     }
 }

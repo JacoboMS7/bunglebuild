@@ -1,10 +1,6 @@
 @extends('layout')
 
 @section('contenido')
-    <p>
-        <a href="{{ route('tareas.index') }}">Todas</a>
-        <a href="{{ route('tareas.index', ['pendientes' => 1]) }}">Pendientes</a>
-    </p>
 
     <table border="1">
         <thead>
@@ -12,6 +8,7 @@
                 <th>ID</th>
                 <th>Descripción</th>
                 <th>Estado</th>
+                <th>Acciones</th>
             </tr>
         </thead>
         <tbody>
@@ -20,6 +17,9 @@
                     <td>{{ $tarea->id }}</td>
                     <td>{{ $tarea->descripcion }}</td>
                     <td>{{ $tarea->estado }}</td>
+                    <td><button type="button">Modificar</button>
+                        <button type="button">Borrar</button>
+                    </td>
                 </tr>
             @endforeach
         </tbody>
