@@ -25,7 +25,13 @@
         </tbody>
     </table>
     @php
-        $filtro = $soloPendientes ? ['pendientes' => 1] : [];
+        $filtro = [];
+        if ($soloPendientes) {
+            $filtro['pendientes'] = 1;
+        }
+        if (!empty($descripcion)) {
+            $filtro['descripcion'] = $descripcion;
+        }
     @endphp
     <p>
         @if ($pagina > 1)
