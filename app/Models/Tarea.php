@@ -48,4 +48,70 @@ class Tarea
         $stm->execute();
         return (int) $stm->fetchColumn();
     }
+    function obtenerProvincias()
+    {
+        $pdo = AccesoDB::getInstance()->conexion();
+        $stm = $pdo->prepare("SELECT codigo, nombre FROM provincias ORDER BY nombre ASC");
+        $stm->execute();
+        return $stm->fetchAll(PDO::FETCH_OBJ);
+    }
+
+    function obtenerOperarios()
+    {
+        $pdo = AccesoDB::getInstance()->conexion();
+        $stm = $pdo->prepare("SELECT id, nombre FROM usuarios WHERE rol = 'O' ORDER BY nombre ASC");
+        $stm->execute();
+        return $stm->fetchAll(PDO::FETCH_OBJ);
+    }
+
+    function crear(array $datos)
+    {
+        $pdo = AccesoDB::getInstance()->conexion();
+        $sql = "INSERT INTO tareas (
+            nif_cif,
+            persona_contacto,
+            telefono,
+            email,
+            descripcion,
+            direccion,
+            poblacion,
+            codigo_postal,
+            provincia,
+            estado,
+            operario_id,
+            fecha_realizacion,
+            anotaciones_anteriores
+        ) VALUES (
+            :nif_cif,
+            :persona_contacto,
+            :telefono,
+            :email,
+            :descripcion,
+            :direccion,
+            :poblacion,
+            :codigo_postal,
+            :provincia,
+            :estado,
+            :operario_id,
+            :fecha_realizacion,
+            :anotaciones_anteriores
+        )";
+
+        $stm = $pdo->prepare($sql);
+        $stm->bindValue(':nif_cif', $datos['nif_cif'], PDO::PARAM_STR);
+        $stm->bindValue(':persona_contacto', $datos['persona_contacto'], PDO::PARAM_STR);
+        $stm->bindValue(':telefono', $datos['telefono'], PDO::PARAM_STR);
+        $stm->bindValue(':email', $datos['email'], PDO::PARAM_STR);
+        $stm->bindValue(':descripcion', $datos['descripcion'], PDO::PARAM_STR);
+        $stm->bindValue(':direccion', $datos['direccion'], PDO::PARAM_STR);
+        $stm->bindValue(':poblacion', $datos['poblacion'], PDO::PARAM_STR);
+        $stm->bindValue(':codigo_postal', $datos['codigo_postal'], PDO::PARAM_STR);
+        $stm->bindValue(':provincia', $datos['provincia'], PDO::PARAM_STR);
+        $stm->bindValue(':estado', $datos['estado'], PDO::PARAM_STR);
+        $stm->bindValue(':operario_id', $datos['operario_id'], PDO::PARAM_INT);
+        $stm->bindValue(':fecha_realizacion', $datos['fecha_realizacion'], PDO::PARAM_STR);
+        $stm->bindValue(':anotaciones_anteriores', $datos['anotaciones_anteriores'], PDO::PARAM_STR);
+
+        return $stm->execute();
+    }
 }

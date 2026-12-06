@@ -10,7 +10,7 @@
 <body>
     @include('encabezado')
     <aside>
-        @include("barraLateral")
+        @include($barraLateral)
     </aside>
     <main>
         @yield("contenido")
