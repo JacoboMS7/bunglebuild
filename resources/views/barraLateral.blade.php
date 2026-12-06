@@ -1,11 +1,18 @@
 <div>
+    @if($_SESSION['rol'] === 'O')
+        <span>Rol operario</span>
+        <br>
+    @else
+        <span>Rol administrador</span>
+        <br>
+    @endif
     <span><a href="{{ route('tareas.index', ['descripcion' => $descripcion]) }}">Todas</a></span>
     <br>
     <span><a
             href="{{ route('tareas.index', ['pendientes' => 1, 'descripcion' => $descripcion]) }}">Pendientes</a></span>
     <br>
-    @if (session('rol') === 'A')
-        <span><a href="{{ route('tareas.create') }}">Nueva tarea</a></span>
+    @if ($_SESSION['rol'] === 'A')
+        <span><a href="{{ route('tareas.crear') }}">Nueva tarea</a></span>
     @endif
     <br>
     <span>

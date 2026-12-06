@@ -17,8 +17,15 @@
                     <td>{{ $tarea->id }}</td>
                     <td>{{ $tarea->descripcion }}</td>
                     <td>{{ $tarea->estado }}</td>
-                    <td><button type="button">Modificar</button>
-                        <button type="button">Borrar</button>
+                    <td>
+                        <a href="{{ route('tareas.mostrar', $tarea->id) }}">Ver</a>
+                        @if ($_SESSION['rol'] === 'A')
+                            <a href="{{ route('tareas.modificar', $tarea->id) }}">Modificar</a>
+                            <a href="{{ route('tareas.borrar', $tarea->id) }}">Borrar</a>
+                        @endif
+                        @if ($_SESSION['rol'] === 'O' && $tarea->estado === 'P')
+                            <a href="{{ route('tareas.completar', $tarea->id) }}">Completar</a>
+                        @endif
                     </td>
                 </tr>
             @endforeach

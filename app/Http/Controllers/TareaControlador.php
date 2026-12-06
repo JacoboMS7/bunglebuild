@@ -9,6 +9,7 @@ class TareaControlador extends Controller
 {
     function listarTodas(Request $request)
     {
+        session_start();
         $porPagina = 10;
         $descripcion = $request->query('descripcion');
         $soloPendientes = $request->boolean('pendientes');
