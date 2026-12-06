@@ -103,5 +103,26 @@ class TareaControlador extends Controller
         $this->asegurarSesionAdmin();
         return view('exito');
     }
+    function mostrarConfirmarBorrar(int $id)
+    {
+        $this->asegurarSesionAdmin();
+        $tarea = (new Tarea())->buscar($id);
+        if (!$tarea) {
+            header('Location: ' . route('tareas.index'));
+            exit;
+        }
+        return view('confirmarBorrar', [
+            'tarea' => $tarea,
+            'barraLateral' => 'barraLateralVolver',
+        ]);
+    }
+
+    function procesarBorrarTarea(int $id)
+    {
+        $this->asegurarSesionAdmin();
+        (new Tarea())->eliminar($id);
+        header('Location: ' . route('tareas.index'));
+        exit;
+    }
 }
 
