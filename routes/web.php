@@ -10,7 +10,6 @@ Route::get('/', function () {
 Route::get('/login', [LoginControlador::class, 'mostrarFormulario'])->name('login.index');
 Route::post('/login', [LoginControlador::class, 'login'])->name('login.submit');
 Route::get('/tareas', [TareaControlador::class, 'listarTodas'])->name('tareas.index');
-Route::get('borrarTarea', [TareaControlador::class, 'borrar'])->name('tareas.borrar');
 Route::get('modificarTarea', [TareaControlador::class, 'modificar'])->name('tareas.modificar');
 Route::get('completarTarea', [TareaControlador::class, 'completar'])->name('tareas.completar');
 Route::get('crearTarea', [TareaControlador::class, 'crear'])->name('tareas.crear');
@@ -18,3 +17,5 @@ Route::get('mostrarTarea', [TareaControlador::class, 'mostrar'])->name('tareas.m
 Route::get('/crearTarea', [TareaControlador::class, 'mostrarFormularioCrear'])->name('tareas.crear');
 Route::post('/crearTarea', [TareaControlador::class, 'procesarCrearTarea'])->name('tareas.guardar');
 Route::get('/tareaCreada', [TareaControlador::class, 'tareaCreada'])->name('tareas.exito');
+Route::get('/tareas/{id}/borrar', [TareaControlador::class, 'mostrarConfirmarBorrar'])->name('tareas.borrar');
+Route::post('/tareas/{id}/borrar', [TareaControlador::class, 'procesarBorrarTarea'])->name('tareas.borrar.procesar');

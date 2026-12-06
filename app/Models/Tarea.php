@@ -114,4 +114,20 @@ class Tarea
 
         return $stm->execute();
     }
+    function buscar(int $id)
+    {
+        $pdo = AccesoDB::getInstance()->conexion();
+        $stm = $pdo->prepare("SELECT * FROM tareas WHERE id = :id");
+        $stm->bindValue(':id', $id, PDO::PARAM_INT);
+        $stm->execute();
+        return $stm->fetch(PDO::FETCH_OBJ);
+    }
+
+    function eliminar(int $id)
+    {
+        $pdo = AccesoDB::getInstance()->conexion();
+        $stm = $pdo->prepare("DELETE FROM tareas WHERE id = :id");
+        $stm->bindValue(':id', $id, PDO::PARAM_INT);
+        return $stm->execute();
+    }
 }
