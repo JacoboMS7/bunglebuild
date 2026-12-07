@@ -21,7 +21,7 @@
 
     <form action="{{ route('tareas.guardar') }}" method="POST">
         <div>
-            <label for="nif_cif">NIF/CIF</label>
+            <label>NIF/CIF</label>
             <input type="text" id="nif_cif" name="nif_cif" value="{{ $valores['nif_cif'] }}">
             @if (isset($errores['nif_cif']))
                 <span>{{ $errores['nif_cif'] }}</span>
@@ -29,7 +29,7 @@
         </div>
         <br>
         <div>
-            <label for="persona_contacto">Persona de contacto</label>
+            <label>Persona de contacto</label>
             <input type="text" id="persona_contacto" name="persona_contacto" value="{{ $valores['persona_contacto'] }}">
             @if (isset($errores['persona_contacto']))
                 <span>{{ $errores['persona_contacto'] }}</span>
@@ -38,7 +38,7 @@
         <br>
 
         <div>
-            <label for="telefono">Teléfono de contacto</label>
+            <label>Teléfono de contacto</label>
             <input type="text" id="telefono" name="telefono" value="{{ $valores['telefono'] }}">
             @if (isset($errores['telefono']))
                 <span>{{ $errores['telefono'] }}</span>
@@ -47,7 +47,7 @@
         <br>
 
         <div>
-            <label for="email">Correo electrónico</label>
+            <label>Correo electrónico</label>
             <input type="text" id="email" name="email" value="{{ $valores['email'] }}">
             @if (isset($errores['email']))
                 <span>{{ $errores['email'] }}</span>
@@ -56,7 +56,7 @@
         <br>
 
         <div>
-            <label for="descripcion">Descripción</label>
+            <label>Descripción</label>
             <textarea id="descripcion" name="descripcion">{{ $valores['descripcion'] }}</textarea>
             @if (isset($errores['descripcion']))
                 <span>{{ $errores['descripcion'] }}</span>
@@ -65,7 +65,7 @@
         <br>
 
         <div>
-            <label for="direccion">Dirección</label>
+            <label>Dirección</label>
             <input type="text" id="direccion" name="direccion" value="{{ $valores['direccion'] }}">
             @if (isset($errores['direccion']))
                 <span>{{ $errores['direccion'] }}</span>
@@ -74,7 +74,7 @@
         <br>
 
         <div>
-            <label for="poblacion">Población</label>
+            <label>Población</label>
             <input type="text" id="poblacion" name="poblacion" value="{{ $valores['poblacion'] }}">
             @if (isset($errores['poblacion']))
                 <span>{{ $errores['poblacion'] }}</span>
@@ -83,7 +83,7 @@
         <br>
 
         <div>
-            <label for="codigo_postal">Código postal</label>
+            <label>Código postal</label>
             <input type="text" id="codigo_postal" name="codigo_postal" value="{{ $valores['codigo_postal'] }}">
             @if (isset($errores['codigo_postal']))
                 <span>{{ $errores['codigo_postal'] }}</span>
@@ -92,7 +92,7 @@
         <br>
 
         <div>
-            <label for="provincia">Provincia</label>
+            <label>Provincia</label>
             <select id="provincia" name="provincia">
                 <option value="">Elige una provincia</option>
                 @foreach ($provincias as $prov)
@@ -108,7 +108,7 @@
         <br>
 
         <div>
-            <label for="estado">Estado</label>
+            <label>Estado</label>
             <select id="estado" name="estado">
                 <option value="">Elige un estado</option>
                 <option value="B" @selected($valores['estado'] === 'B')>Esperando a ser aprobada</option>
@@ -123,7 +123,7 @@
         <br>
 
         <div>
-            <label for="operario_id">Operario encargado</label>
+            <label>Operario encargado</label>
             <select id="operario_id" name="operario_id">
                 <option value="">Elige un operario</option>
                 @foreach ($operarios as $op)
@@ -138,7 +138,7 @@
         </div>
         <br>
         <div>
-            <label for="fecha_realizacion">Fecha de realización (aaaa-mm-dd)</label>
+            <label>Fecha de realización (aaaa-mm-dd)</label>
             <input type="text" id="fecha_realizacion" name="fecha_realizacion" placeholder="aaaa-mm-dd"
                 value="{{ $valores['fecha_realizacion'] }}">
             @if (isset($errores['fecha_realizacion']))
@@ -147,7 +147,7 @@
         </div>
         <br>
         <div>
-            <label for="anotaciones_anteriores">Anotaciones anteriores</label>
+            <label>Anotaciones anteriores</label>
             <textarea id="anotaciones_anteriores"
                 name="anotaciones_anteriores">{{ $valores['anotaciones_anteriores'] }}</textarea>
             @if (isset($errores['anotaciones_anteriores']))

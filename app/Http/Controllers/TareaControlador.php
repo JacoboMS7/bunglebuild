@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Tarea;
 
 require_once app_path('Validacion/validarNuevaTarea.php');
+require_once app_path('Validacion/modificarTarea.php');
 
 class TareaControlador extends Controller
 {
@@ -121,6 +122,75 @@ class TareaControlador extends Controller
     {
         $this->asegurarSesionAdmin();
         (new Tarea())->eliminar($id);
+        header('Location: ' . route('tareas.index'));
+        exit;
+    }
+        function camposModificar()
+    {
+        return $this->camposVacios() + ['anotaciones_posteriores' => ''];
+    }
+
+    function valoresDesdeTarea($tarea)
+    {
+        $valores = $this->camposModificar();
+        foreach ($valores as $campo => $valorInicial) {
+            $valores[$campo] = (string) ($tarea->$campo ?? '');
+        }
+        return $valores;
+    }
+
+    function mostrarFormularioModificar(int $id)
+    {
+        $this->asegurarSesionAdmin();
+        $modeloTarea = new Tarea();
+        $tarea = $modeloTarea->buscar($id);
+        if (!$tarea) {
+            header('Location: ' . route('tareas.index'));
+            exit;
+        }
+        $valores = $this->valoresDesdeTarea($tarea);
+        $errores = [];
+        if (isset($_SESSION['modificar_tarea']) && $_SESSION['modificar_tarea']['id'] === $id) {
+            $valores = $_SESSION['modificar_tarea']['valores'];
+            $errores = $_SESSION['modificar_tarea']['errores'];
+        }
+        unset($_SESSION['modificar_tarea']);
+        return view('modificarTarea', [
+            'tarea' => $tarea,
+            'provincias' => $modeloTarea->obtenerProvincias(),
+            'operarios' => $modeloTarea->obtenerOperarios(),
+            'valores' => $valores,
+            'errores' => $errores,
+            'barraLateral' => 'barraLateralVolver',
+        ]);
+    }
+
+    function procesarModificarTarea(Request $request, int $id)
+    {
+        $this->asegurarSesionAdmin();
+        $modeloTarea = new Tarea();
+        $tareaActual = $modeloTarea->buscar($id);
+        if (!$tareaActual) {
+            header('Location: ' . route('tareas.index'));
+            exit;
+        }
+        $provincias = $modeloTarea->obtenerProvincias();
+        $operarios = $modeloTarea->obtenerOperarios();
+        $valores = $this->camposModificar();
+        foreach ($valores as $campo => $valorInicial) {
+            $valores[$campo] = trim((string) $request->input($campo, ''));
+        }
+        $resultado = validarFormularioModificarTarea($valores, $provincias, $operarios);
+        if (!$resultado['validado']) {
+            $_SESSION['modificar_tarea'] = [
+                'id' => $id,
+                'valores' => $valores,
+                'errores' => $resultado['errores'],
+            ];
+            header('Location: ' . route('tareas.modificar', $id));
+            exit;
+        }
+        $modeloTarea->actualizar($id, $valores);
         header('Location: ' . route('tareas.index'));
         exit;
     }
