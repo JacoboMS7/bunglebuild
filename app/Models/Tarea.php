@@ -130,4 +130,41 @@ class Tarea
         $stm->bindValue(':id', $id, PDO::PARAM_INT);
         return $stm->execute();
     }
+    function actualizar(int $id, array $datos)
+    {
+        $pdo = AccesoDB::getInstance()->conexion();
+        $sql = "UPDATE tareas SET
+            nif_cif = :nif_cif,
+            persona_contacto = :persona_contacto,
+            telefono = :telefono,
+            email = :email,
+            descripcion = :descripcion,
+            direccion = :direccion,
+            poblacion = :poblacion,
+            codigo_postal = :codigo_postal,
+            provincia = :provincia,
+            estado = :estado,
+            operario_id = :operario_id,
+            fecha_realizacion = :fecha_realizacion,
+            anotaciones_anteriores = :anotaciones_anteriores,
+            anotaciones_posteriores = :anotaciones_posteriores
+        WHERE id = :id";
+        $stm = $pdo->prepare($sql);
+        $stm->bindValue(':nif_cif', $datos['nif_cif'], PDO::PARAM_STR);
+        $stm->bindValue(':persona_contacto', $datos['persona_contacto'], PDO::PARAM_STR);
+        $stm->bindValue(':telefono', $datos['telefono'], PDO::PARAM_STR);
+        $stm->bindValue(':email', $datos['email'], PDO::PARAM_STR);
+        $stm->bindValue(':descripcion', $datos['descripcion'], PDO::PARAM_STR);
+        $stm->bindValue(':direccion', $datos['direccion'], PDO::PARAM_STR);
+        $stm->bindValue(':poblacion', $datos['poblacion'], PDO::PARAM_STR);
+        $stm->bindValue(':codigo_postal', $datos['codigo_postal'], PDO::PARAM_STR);
+        $stm->bindValue(':provincia', $datos['provincia'], PDO::PARAM_STR);
+        $stm->bindValue(':estado', $datos['estado'], PDO::PARAM_STR);
+        $stm->bindValue(':operario_id', $datos['operario_id'], PDO::PARAM_INT);
+        $stm->bindValue(':fecha_realizacion', $datos['fecha_realizacion'], PDO::PARAM_STR);
+        $stm->bindValue(':anotaciones_anteriores', $datos['anotaciones_anteriores'], PDO::PARAM_STR);
+        $stm->bindValue(':anotaciones_posteriores', $datos['anotaciones_posteriores'], PDO::PARAM_STR);
+        $stm->bindValue(':id', $id, PDO::PARAM_INT);
+        return $stm->execute();
+    }
 }
