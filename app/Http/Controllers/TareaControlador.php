@@ -125,7 +125,7 @@ class TareaControlador extends Controller
         header('Location: ' . route('tareas.index'));
         exit;
     }
-        function camposModificar()
+    function camposModificar()
     {
         return $this->camposVacios() + ['anotaciones_posteriores' => ''];
     }
@@ -193,6 +193,15 @@ class TareaControlador extends Controller
         $modeloTarea->actualizar($id, $valores);
         header('Location: ' . route('tareas.index'));
         exit;
+    }
+    function mostrarInformacionTarea($id)
+    {
+        $modeloTarea = new Tarea();
+        $tarea = $modeloTarea->buscar($id);
+        return view('mostrarTarea', [
+            'tarea' => $tarea,
+            'barraLateral' => 'barraLateralVolver',
+        ]);
     }
 }
 
