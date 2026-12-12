@@ -27,3 +27,5 @@ Route::get('/menu', [MenuControlador::class, 'mostrarMenu'])->name('menu');
 Route::get('/usuarios', [UsuarioControlador::class, 'listarUsuarios'])->name('usuarios.index');
 Route::get('/usuarios/crear', [UsuarioControlador::class, 'mostrarFormularioCrear'])->name('usuarios.crear');
 Route::post('/usuarios', [UsuarioControlador::class, 'procesarCrearUsuario'])->name('usuarios.guardar');
+Route::get('/usuarios/{id}/borrar', [UsuarioControlador::class, 'mostrarConfirmarBorrarUsuario'])->name('usuarios.borrar');
+Route::post('/usuarios/{id}/borrar', [UsuarioControlador::class, 'procesarBorrarUsuario'])->name('usuarios.borrar.procesar');
