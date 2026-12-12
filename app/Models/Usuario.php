@@ -48,4 +48,8 @@ class Usuario extends Model
     {
         return $this->newQuery()->where('username', $username)->exists();
     }
+    function eliminar(int $id)
+    {
+        return $this->newQuery()->where('id', $id)->delete();
+    }
 }

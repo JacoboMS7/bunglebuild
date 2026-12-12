@@ -14,6 +14,7 @@
                 <th>Usuario</th>
                 <th>Nombre</th>
                 <th>Rol</th>
+                <th>Acciones</th>
             </tr>
         </thead>
         <tbody>
@@ -23,6 +24,9 @@
                     <td>{{ $usuario->username }}</td>
                     <td>{{ $usuario->nombre }}</td>
                     <td>{{ $usuario->rol === 'A' ? 'Administrador' : 'Operario' }}</td>
+                    <td>
+                        <a href="{{ route('usuarios.borrar', $usuario->id) }}">Borrar</a>
+                    </td>
                 </tr>
             @endforeach
         </tbody>

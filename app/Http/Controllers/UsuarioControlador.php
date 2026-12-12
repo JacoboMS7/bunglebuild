@@ -77,4 +77,24 @@ class UsuarioControlador extends Controller
         header('Location: ' . route('usuarios.index'));
         exit;
     }
+    function mostrarConfirmarBorrarUsuario(int $id)
+    {
+        $this->asegurarSesionAdmin();
+        $usuario = (new Usuario())->buscarPorID($id);
+        if (!$usuario) {
+            header('Location: ' . route('usuarios.index'));
+            exit;
+        }
+        return view('confirmarBorrarUsuario', [
+            'usuario' => $usuario,
+            'barraLateral' => 'barraLateralVolverUsuarios',
+        ]);
+    }
+    function procesarBorrarUsuario(int $id)
+    {
+        $this->asegurarSesionAdmin();
+        (new Usuario())->eliminar($id);
+        header('Location: ' . route('usuarios.index'));
+        exit;
+    }
 }
