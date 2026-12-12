@@ -29,3 +29,5 @@ Route::get('/usuarios/crear', [UsuarioControlador::class, 'mostrarFormularioCrea
 Route::post('/usuarios', [UsuarioControlador::class, 'procesarCrearUsuario'])->name('usuarios.guardar');
 Route::get('/usuarios/{id}/borrar', [UsuarioControlador::class, 'mostrarConfirmarBorrarUsuario'])->name('usuarios.borrar');
 Route::post('/usuarios/{id}/borrar', [UsuarioControlador::class, 'procesarBorrarUsuario'])->name('usuarios.borrar.procesar');
+Route::get('/usuarios/{id}/modificar', [UsuarioControlador::class, 'mostrarFormularioEditarUsuario'])->name('usuarios.modificar');
+Route::post('/usuarios/{id}/modificar', [UsuarioControlador::class, 'procesarEditarUsuario'])->name('usuarios.modificar.procesar');
