@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\LoginControlador;
 use App\Http\Controllers\TareaControlador;
+use App\Http\Controllers\MenuControlador;
+use App\Http\Controllers\UsuarioControlador;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -19,5 +21,7 @@ Route::get('/tareas/{id}/borrar', [TareaControlador::class, 'mostrarConfirmarBor
 Route::post('/tareas/{id}/borrar', [TareaControlador::class, 'procesarBorrarTarea'])->name('tareas.borrar.procesar');
 Route::get('/tareas/{id}/modificar', [TareaControlador::class, 'mostrarFormularioModificar'])->name('tareas.modificar');
 Route::post('/tareas/{id}/modificar', [TareaControlador::class, 'procesarModificarTarea'])->name('tareas.modificar.procesar');
-Route::get('/tareas/{id}/mostrar',[TareaControlador::class,'mostrarInformacionTarea'])->name('tareas.mostrar');
+Route::get('/tareas/{id}/mostrar', [TareaControlador::class, 'mostrarInformacionTarea'])->name('tareas.mostrar');
 Route::post('/logout', [LoginControlador::class, 'logout'])->name('logout');
+Route::get('/menu', [MenuControlador::class, 'mostrarMenu'])->name('menu');
+Route::get('/usuarios', [UsuarioControlador::class, 'listarUsuarios'])->name('usuarios.index');

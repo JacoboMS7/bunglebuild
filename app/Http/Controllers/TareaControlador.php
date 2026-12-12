@@ -19,7 +19,7 @@ class TareaControlador extends Controller
         $totalPaginas = max(1, (int) ceil((new Tarea())->contar($soloPendientes, $descripcion) / $porPagina));
         $pagina = min(max(1, (int) $request->query('pagina', 1)), $totalPaginas);
         $tareas = (new Tarea())->listar($pagina, $porPagina, $soloPendientes, $descripcion);
-        return view('contenido', [
+        return view('listarTareas', [
             'tareas' => $tareas,
             'pagina' => $pagina,
             'totalPaginas' => $totalPaginas,

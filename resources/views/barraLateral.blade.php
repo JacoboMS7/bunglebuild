@@ -25,6 +25,10 @@
         </form>
     </span>
     <br>
+    @if($_SESSION['rol'] === 'A')
+        <span><a href="{{ route('menu') }}">Volver al menú</a></span>
+        <br>
+    @endif
     <span>
         <form method="POST" action="{{ route('logout') }}">
             @csrf
