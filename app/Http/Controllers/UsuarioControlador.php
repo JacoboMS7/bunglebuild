@@ -97,4 +97,54 @@ class UsuarioControlador extends Controller
         header('Location: ' . route('usuarios.index'));
         exit;
     }
+    function mostrarFormularioEditarUsuario($id)
+    {
+        $this->asegurarSesionAdmin();
+        $usuario = (new Usuario())->buscarPorID($id);
+        if (!$usuario) {
+            header('Location: ' . route('usuarios.index'));
+            exit;
+        }
+        $valores = ['username' => $usuario->username, 'password' => ''];
+        $errores = [];
+        if (isset($_SESSION['editar_usuario']) && $_SESSION['editar_usuario']['id'] === $id) {
+            $valores = $_SESSION['editar_usuario']['valores'];
+            $errores = $_SESSION['editar_usuario']['errores'];
+        }
+        unset($_SESSION['editar_usuario']);
+        return view('editarUsuario', [
+            'usuario' => $usuario,
+            'valores' => $valores,
+            'errores' => $errores,
+            'barraLateral' => 'barraLateralVolverUsuarios',
+        ]);
+    }
+    function procesarEditarUsuario(Request $request, int $id)
+    {
+        $this->asegurarSesionAdmin();
+        $modeloUsuario = new Usuario();
+        $usuarioActual = $modeloUsuario->buscarPorID($id);
+        if (!$usuarioActual) {
+            header('Location: ' . route('usuarios.index'));
+            exit;
+        }
+        $valores = [
+            'username' => trim((string) $request->input('username', '')),
+            'password' => (string) $request->input('password', ''),
+        ];
+        $existeOtro = $valores['username'] !== '' && $modeloUsuario->existeUsernameOtro($valores['username'], $id);
+        $resultado = validarFormularioEditarUsuario($valores, $existeOtro);
+        if (!$resultado['validado']) {
+            $_SESSION['editar_usuario'] = [
+                'id' => $id,
+                'valores' => ['username' => $valores['username'], 'password' => ''],
+                'errores' => $resultado['errores'],
+            ];
+            header('Location: ' . route('usuarios.modificar', $id));
+            exit;
+        }
+        $modeloUsuario->actualizar($id, $valores);
+        header('Location: ' . route('usuarios.index'));
+        exit;
+    }
 }

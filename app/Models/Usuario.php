@@ -52,4 +52,15 @@ class Usuario extends Model
     {
         return $this->newQuery()->where('id', $id)->delete();
     }
+    function existeUsernameOtro($username, $id)
+    {
+        return $this->newQuery()
+            ->where('username', $username)
+            ->where('id', '!=', $id)
+            ->exists();
+    }
+    function actualizar($id, $datos)
+    {
+        return $this->newQuery()->where('id', $id)->update($datos);
+    }
 }

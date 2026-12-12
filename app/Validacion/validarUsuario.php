@@ -32,3 +32,23 @@ function validarFormularioNuevoUsuario($datos, $usernameExiste)
         'errores' => $errores,
     ];
 }
+function validarFormularioEditarUsuario($datos, $usernameExisteOtro)
+{
+    $errores = [];
+    $username = trim($datos['username'] ?? '');
+    if ($username === '') {
+        $errores['username'] = 'El nombre de usuario es obligatorio.';
+    } elseif (mb_strlen($username) > 30) {
+        $errores['username'] = 'El nombre de usuario no puede tener más de 30 caracteres.';
+    } elseif ($usernameExisteOtro) {
+        $errores['username'] = 'Ya existe otro usuario con ese nombre.';
+    }
+    $password = $datos['password'] ?? '';
+    if ($password === '') {
+        $errores['password'] = 'La contraseña es obligatoria.';
+    }
+    return [
+        'validado' => count($errores) === 0,
+        'errores' => $errores,
+    ];
+}
