@@ -11,7 +11,7 @@ class LoginControlador extends Controller
     {
         session_start();
         if ($this->restaurarSesion()) {
-            header('Location: ' . route('tareas.index'));
+            header('Location: ' . $this->destinoSegunRol());
             exit;
         }
         return view('login', ['username' => $_COOKIE['usuario_recordado'] ?? '']);
@@ -20,7 +20,7 @@ class LoginControlador extends Controller
     {
         session_start();
         if ($this->restaurarSesion()) {
-            header('Location: ' . route('tareas.index'));
+            header('Location: ' . $this->destinoSegunRol());
             exit;
         }
         $usuario = $request->input('username');
@@ -42,7 +42,7 @@ class LoginControlador extends Controller
         } else {
             setcookie('loginCookie', '', time() - 3600, '/');
         }
-        header('Location: ' . route('tareas.index'));
+        header('Location: ' . $this->destinoSegunRol());
         exit;
     }
     function restaurarSesion()
@@ -67,5 +67,9 @@ class LoginControlador extends Controller
         setcookie('loginCookie', '', time() - 3600, '/');
         header('Location: ' . route('login.index'));
         exit;
+    }
+    function destinoSegunRol()
+    {
+        return $_SESSION['rol'] === 'A' ? route('menu') : route('tareas.index');
     }
 }

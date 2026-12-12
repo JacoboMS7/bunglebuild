@@ -1,10 +1,13 @@
 <?php
 
 namespace App\Models;
+use Illuminate\Database\Eloquent\Model;
 use PDO;
 
-class Usuario
+class Usuario extends Model
 {
+    protected $table = 'usuarios';
+    protected $fillable = ['username', 'password', 'nombre', 'rol'];
     function login($usuario, $contrasena)
     {
         $pdo = AccesoDB::getInstance()->conexion();
@@ -29,5 +32,11 @@ class Usuario
         $stm = $pdo->prepare($sql);
         $stm->execute(["id" => $id]);
         return $stm->fetch(PDO::FETCH_OBJ);
+    }
+    function listarTodos(int $porPagina, int $pagina)
+    {
+        return $this->newQuery()
+            ->orderBy('nombre')
+            ->paginate($porPagina, ['*'], 'pagina', $pagina);
     }
 }
