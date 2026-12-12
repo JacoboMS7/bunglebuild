@@ -25,3 +25,5 @@ Route::get('/tareas/{id}/mostrar', [TareaControlador::class, 'mostrarInformacion
 Route::post('/logout', [LoginControlador::class, 'logout'])->name('logout');
 Route::get('/menu', [MenuControlador::class, 'mostrarMenu'])->name('menu');
 Route::get('/usuarios', [UsuarioControlador::class, 'listarUsuarios'])->name('usuarios.index');
+Route::get('/usuarios/crear', [UsuarioControlador::class, 'mostrarFormularioCrear'])->name('usuarios.crear');
+Route::post('/usuarios', [UsuarioControlador::class, 'procesarCrearUsuario'])->name('usuarios.guardar');

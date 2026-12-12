@@ -7,6 +7,7 @@ use PDO;
 class Usuario extends Model
 {
     protected $table = 'usuarios';
+    public $timestamps = false;
     protected $fillable = ['username', 'password', 'nombre', 'rol'];
     function login($usuario, $contrasena)
     {
@@ -38,5 +39,13 @@ class Usuario extends Model
         return $this->newQuery()
             ->orderBy('nombre')
             ->paginate($porPagina, ['*'], 'pagina', $pagina);
+    }
+    function crearUsuario(array $datos)
+    {
+        return $this->newQuery()->create($datos);
+    }
+    function existeUsername(string $username): bool
+    {
+        return $this->newQuery()->where('username', $username)->exists();
     }
 }
