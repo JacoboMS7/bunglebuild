@@ -20,3 +20,4 @@ Route::post('/tareas/{id}/borrar', [TareaControlador::class, 'procesarBorrarTare
 Route::get('/tareas/{id}/modificar', [TareaControlador::class, 'mostrarFormularioModificar'])->name('tareas.modificar');
 Route::post('/tareas/{id}/modificar', [TareaControlador::class, 'procesarModificarTarea'])->name('tareas.modificar.procesar');
 Route::get('/tareas/{id}/mostrar',[TareaControlador::class,'mostrarInformacionTarea'])->name('tareas.mostrar');
+Route::post('/logout', [LoginControlador::class, 'logout'])->name('logout');

@@ -14,7 +14,7 @@ class LoginControlador extends Controller
             header('Location: ' . route('tareas.index'));
             exit;
         }
-        return view('login');
+        return view('login', ['username' => $_COOKIE['usuario_recordado'] ?? '']);
     }
     function login(Request $request)
     {
@@ -34,13 +34,13 @@ class LoginControlador extends Controller
         $_SESSION['usuario_id'] = $loginCorrecto->id;
         $_SESSION['usuario_nombre'] = $loginCorrecto->nombre;
         $_SESSION['rol'] = $loginCorrecto->rol;
-        $duracion = 60 * 60 * 24 * 30;
+        $duracion = 60 * 60 * 24 * 3;
+        setcookie('usuario_recordado', $usuario, time() + $duracion, '/');
         if ($recuerdame) {
             setcookie('loginCookie', $loginCorrecto->id, time() + $duracion, '/');
             setcookie('usuario_recordado', $usuario, time() + $duracion, '/');
         } else {
             setcookie('loginCookie', '', time() - 3600, '/');
-            setcookie('usuario_recordado', '', time() - 3600, '/');
         }
         header('Location: ' . route('tareas.index'));
         exit;
@@ -58,5 +58,14 @@ class LoginControlador extends Controller
             }
         }
         return isset($_SESSION['usuario_id']);
+    }
+    function logout()
+    {
+        session_start();
+        $_SESSION = [];
+        session_destroy();
+        setcookie('loginCookie', '', time() - 3600, '/');
+        header('Location: ' . route('login.index'));
+        exit;
     }
 }

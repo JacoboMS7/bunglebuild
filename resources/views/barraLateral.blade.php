@@ -25,6 +25,11 @@
         </form>
     </span>
     <br>
-    <span><button type="button">Cerrar sesión</button></span>
+    <span>
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button type="submit">Cerrar sesión</button>
+        </form>
+    </span>
     <br>
 </div>

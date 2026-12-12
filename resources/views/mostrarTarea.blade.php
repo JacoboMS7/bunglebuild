@@ -1,4 +1,11 @@
 @extends('layout')
+
+@section('barraLateral')
+    <div>
+        <span><a href="{{ route('tareas.index') }}">Volver al listado</a></span>
+    </div>
+@endsection
+
 @section('contenido')
     <h1></h1>
     <p>id de la tarea {{$tarea->id }}</p>
