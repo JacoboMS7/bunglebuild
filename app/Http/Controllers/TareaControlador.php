@@ -5,8 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Tarea;
 
-require_once app_path('Validacion/validarNuevaTarea.php');
-require_once app_path('Validacion/modificarTarea.php');
+require_once app_path('Validacion/validarTarea.php');
 
 class TareaControlador extends Controller
 {
