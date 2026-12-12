@@ -198,6 +198,10 @@ class TareaControlador extends Controller
     {
         $modeloTarea = new Tarea();
         $tarea = $modeloTarea->buscar($id);
+        if (!$tarea) {
+            header('Location: ' . route('tareas.index'));
+            exit;
+        }
         return view('mostrarTarea', [
             'tarea' => $tarea,
             'barraLateral' => 'barraLateralVolver',
