@@ -59,7 +59,7 @@ class Tarea
     function obtenerOperarios()
     {
         $pdo = AccesoDB::getInstance()->conexion();
-        $stm = $pdo->prepare("SELECT id, nombre FROM usuarios WHERE rol = 'O' ORDER BY nombre ASC");
+        $stm = $pdo->prepare("SELECT id, nombre FROM usuarios WHERE rol = 'O' AND activo = 1 ORDER BY nombre ASC");
         $stm->execute();
         return $stm->fetchAll(PDO::FETCH_OBJ);
     }
@@ -200,5 +200,5 @@ class Tarea
         $stm->bindValue(':nombre_fichero', $nombreFichero, PDO::PARAM_STR);
         return $stm->execute();
     }
-    
+
 }

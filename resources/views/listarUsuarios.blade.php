@@ -1,9 +1,5 @@
 @extends('layout')
 
-@section('barraLateral')
-    @include('barraLateralUsuarios')
-@endsection
-
 @section('contenido')
     <h1>Usuarios</h1>
 
@@ -26,7 +22,8 @@
                     <td>{{ $usuario->rol === 'A' ? 'Administrador' : 'Operario' }}</td>
                     <td>
                         <a href="{{ route('usuarios.modificar', $usuario->id) }}">Modificar</a>
-                        <a href="{{ route('usuarios.borrar', $usuario->id) }}">Borrar</a>
+                        <a href="{{ route('usuarios.borrar', $usuario->id) }}">Dar de baja</a>
+                    </td>
                     </td>
                 </tr>
             @endforeach

@@ -88,12 +88,15 @@ class UsuarioControlador extends Controller
         return view('confirmarBorrarUsuario', [
             'usuario' => $usuario,
             'barraLateral' => 'barraLateralVolverUsuarios',
+            'bloqueo' => $id === (int) $_SESSION['usuario_id'],
         ]);
     }
-    function procesarBorrarUsuario($id)
+    function procesarBorrarUsuario(int $id)
     {
         $this->asegurarSesionAdmin();
-        (new Usuario())->eliminar($id);
+        if ($id !== (int) $_SESSION['usuario_id']) {
+            (new Usuario())->darDeBaja($id);
+        }
         header('Location: ' . route('usuarios.index'));
         exit;
     }

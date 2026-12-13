@@ -1,11 +1,7 @@
 @extends('layout')
 
-@section('barraLateral')
-    @include('barraLateralVolverUsuarios')
-@endsection
-
 @section('contenido')
-    <h1>¿Borrar este usuario?</h1>
+    <h1>¿Dar de baja a este usuario?</h1>
 
     <table border="1">
         <tr>
@@ -30,8 +26,12 @@
         </tr>
     </table>
 
-    <form method="POST" action="{{ route('usuarios.borrar.procesar', $usuario->id) }}">
-        @csrf
-        <button type="submit">Confirmar borrado</button>
-    </form>
+    @if ($bloqueo)
+        <p>No puedes dar de baja tu propio usuario.</p>
+    @else
+        <form method="POST" action="{{ route('usuarios.borrar.procesar', $usuario->id) }}">
+            @csrf
+            <button type="submit">Confirmar baja</button>
+        </form>
+    @endif
 @endsection

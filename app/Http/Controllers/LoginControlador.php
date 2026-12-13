@@ -28,7 +28,7 @@ class LoginControlador extends Controller
         $recuerdame = $request->has('recuerdame');
         $loginCorrecto = (new Usuario)->login($usuario, $contrasena);
         if (!$loginCorrecto) {
-            echo "login incorrecto";
+            header('Location: ' . route('login.index'));
             exit;
         }
         $_SESSION['usuario_id'] = $loginCorrecto->id;
@@ -51,7 +51,7 @@ class LoginControlador extends Controller
         if (!isset($_SESSION['usuario_id']) && isset($_COOKIE['loginCookie'])) {
             $idUsuario = $_COOKIE['loginCookie'];
             $usuario = (new Usuario)->buscarPorId($idUsuario);
-            if ($usuario) {
+            if ($usuario && (int) $usuario->activo === 1) {
                 $_SESSION['usuario_id'] = $usuario->id;
                 $_SESSION['usuario_nombre'] = $usuario->nombre;
                 $_SESSION['rol'] = $usuario->rol;

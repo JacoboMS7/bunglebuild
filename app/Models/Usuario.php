@@ -12,7 +12,7 @@ class Usuario extends Model
     function login($usuario, $contrasena)
     {
         $pdo = AccesoDB::getInstance()->conexion();
-        $sql = "SELECT * FROM usuarios WHERE username = :username AND password = :password";
+        $sql = "SELECT * FROM usuarios WHERE username = :username AND password = :password AND activo = 1";
         $stm = $pdo->prepare($sql);
         $stm->execute(["username" => $usuario, "password" => $contrasena]);
         return $stm->fetch(PDO::FETCH_OBJ);
@@ -37,6 +37,7 @@ class Usuario extends Model
     function listarTodos($porPagina, $pagina)
     {
         return $this->newQuery()
+            ->where('activo', 1)
             ->orderBy('nombre')
             ->paginate($porPagina, ['*'], 'pagina', $pagina);
     }
@@ -48,9 +49,11 @@ class Usuario extends Model
     {
         return $this->newQuery()->where('username', $username)->exists();
     }
-    function eliminar($id)
+    function darDeBaja($id)
     {
-        return $this->newQuery()->where('id', $id)->delete();
+        return $this->newQuery()
+            ->where('id', $id)
+            ->update(['activo' => 0]);
     }
     function existeUsernameOtro($username, $id)
     {
