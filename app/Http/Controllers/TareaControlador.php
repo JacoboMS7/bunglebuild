@@ -11,7 +11,7 @@ class TareaControlador extends Controller
 {
     function listarTodas(Request $request)
     {
-        session_start();
+        $this->asegurarSesion();
         $porPagina = 10;
         $descripcion = $request->query('descripcion');
         $soloPendientes = $request->boolean('pendientes');
@@ -190,6 +190,7 @@ class TareaControlador extends Controller
     }
     function mostrarInformacionTarea($id)
     {
+        $this->asegurarSesion();
         $modeloTarea = new Tarea();
         $tarea = $modeloTarea->buscar($id);
         if (!$tarea) {
