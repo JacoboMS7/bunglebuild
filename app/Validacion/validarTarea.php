@@ -2,6 +2,13 @@
 
 require_once __DIR__ . '/funcionesValidacion.php';
 
+/**
+ * Summary of validarFormularioNuevaTarea
+ * @param mixed $datos
+ * @param mixed $provincias
+ * @param mixed $operarios
+ * @return array{errores: string[], validado: bool}
+ */
 function validarFormularioNuevaTarea($datos, $provincias, $operarios)
 {
     $errores = [];
@@ -94,6 +101,13 @@ function validarFormularioNuevaTarea($datos, $provincias, $operarios)
         'errores' => $errores,
     ];
 }
+/**
+ * Summary of validarFormularioModificarTarea
+ * @param mixed $datos
+ * @param mixed $provincias
+ * @param mixed $operarios
+ * @return array{errores: string[], validado: bool}
+ */
 function validarFormularioModificarTarea($datos, $provincias, $operarios)
 {
     $resultado = validarFormularioNuevaTarea($datos, $provincias, $operarios);
@@ -112,6 +126,13 @@ function validarFormularioModificarTarea($datos, $provincias, $operarios)
         'errores' => $errores,
     ];
 }
+/**
+ * Summary of validarFormularioCompletarTarea
+ * @param mixed $datos
+ * @param mixed $fichero
+ * @param mixed $fotos
+ * @return array{errores: string[], validado: bool}
+ */
 function validarFormularioCompletarTarea($datos, $fichero, $fotos)
 {
     $errores = [];

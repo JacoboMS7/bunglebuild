@@ -7,8 +7,16 @@ use App\Models\Tarea;
 
 require_once app_path('Validacion/validarTarea.php');
 
+/**
+ * Summary of TareaControlador
+ */
 class TareaControlador extends Controller
 {
+    /**
+     * Summary of listarTodas
+     * @param Request $request
+     * @return \Illuminate\Contracts\View\View
+     */
     function listarTodas(Request $request)
     {
         $this->asegurarSesion();
@@ -27,6 +35,10 @@ class TareaControlador extends Controller
             'barraLateral' => 'barraLateral',
         ]);
     }
+    /**
+     * Summary of asegurarSesionAdmin
+     * @return void
+     */
     function asegurarSesionAdmin()
     {
         if (session_status() === PHP_SESSION_NONE) {
@@ -41,6 +53,10 @@ class TareaControlador extends Controller
             exit;
         }
     }
+    /**
+     * Summary of camposVacios
+     * @return array{"anotaciones_anteriores": string, "codigo_postal": string, descripcion: string, direccion: string, email: string, estado: string, "fecha_realizacion": string, "nif_cif": string, "operario_id": string, "persona_contacto": string, poblacion: string, provincia: string, telefono: string}
+     */
     function camposVacios()
     {
         return [
@@ -59,6 +75,10 @@ class TareaControlador extends Controller
             'anotaciones_anteriores' => '',
         ];
     }
+    /**
+     * Summary of mostrarFormularioCrear
+     * @return \Illuminate\Contracts\View\View
+     */
     function mostrarFormularioCrear()
     {
         $this->asegurarSesionAdmin();
@@ -76,7 +96,11 @@ class TareaControlador extends Controller
             'barraLateral' => 'barraLateralVolver',
         ]);
     }
-
+    /**
+     * Summary of procesarCrearTarea
+     * @param Request $request
+     * @return never
+     */
     function procesarCrearTarea(Request $request)
     {
         $this->asegurarSesionAdmin();
@@ -98,6 +122,11 @@ class TareaControlador extends Controller
         header('Location: ' . route('tareas.index'));
         exit;
     }
+    /**
+     * Summary of mostrarConfirmarBorrar
+     * @param mixed $id
+     * @return \Illuminate\Contracts\View\View
+     */
     function mostrarConfirmarBorrar($id)
     {
         $this->asegurarSesionAdmin();
@@ -111,7 +140,11 @@ class TareaControlador extends Controller
             'barraLateral' => 'barraLateralVolver',
         ]);
     }
-
+    /**
+     * Summary of procesarBorrarTarea
+     * @param mixed $id
+     * @return never
+     */
     function procesarBorrarTarea($id)
     {
         $this->asegurarSesionAdmin();
@@ -119,11 +152,19 @@ class TareaControlador extends Controller
         header('Location: ' . route('tareas.index'));
         exit;
     }
+    /**
+     * Summary of camposModificar
+     * @return array{"anotaciones_anteriores": string, "codigo_postal": string, descripcion: string, direccion: string, email: string, estado: string, "fecha_realizacion": string, "nif_cif": string, "operario_id": string, "persona_contacto": string, poblacion: string, provincia: string, telefono: string|array{"anotaciones_posteriores": string}}
+     */
     function camposModificar()
     {
         return $this->camposVacios() + ['anotaciones_posteriores' => ''];
     }
-
+    /**
+     * Summary of valoresDesdeTarea
+     * @param mixed $tarea
+     * @return array{"anotaciones_anteriores": string, "codigo_postal": string, descripcion: string, direccion: string, email: string, estado: string, "fecha_realizacion": string, "nif_cif": string, "operario_id": string, "persona_contacto": string, poblacion: string, provincia: string, telefono: array{"anotaciones_posteriores": string|string}}
+     */
     function valoresDesdeTarea($tarea)
     {
         $valores = $this->camposModificar();
@@ -132,7 +173,11 @@ class TareaControlador extends Controller
         }
         return $valores;
     }
-
+    /**
+     * Summary of mostrarFormularioModificar
+     * @param mixed $id
+     * @return \Illuminate\Contracts\View\View
+     */
     function mostrarFormularioModificar($id)
     {
         $this->asegurarSesionAdmin();
@@ -158,7 +203,12 @@ class TareaControlador extends Controller
             'barraLateral' => 'barraLateralVolver',
         ]);
     }
-
+    /**
+     * Summary of procesarModificarTarea
+     * @param Request $request
+     * @param mixed $id
+     * @return never
+     */
     function procesarModificarTarea(Request $request, $id)
     {
         $this->asegurarSesionAdmin();
@@ -188,6 +238,11 @@ class TareaControlador extends Controller
         header('Location: ' . route('tareas.index'));
         exit;
     }
+    /**
+     * Summary of mostrarInformacionTarea
+     * @param mixed $id
+     * @return \Illuminate\Contracts\View\View
+     */
     function mostrarInformacionTarea($id)
     {
         $this->asegurarSesion();
@@ -203,6 +258,10 @@ class TareaControlador extends Controller
             'barraLateral' => 'barraLateralVolver',
         ]);
     }
+    /**
+     * Summary of asegurarSesion
+     * @return void
+     */
     function asegurarSesion()
     {
         if (session_status() === PHP_SESSION_NONE) {
@@ -213,6 +272,10 @@ class TareaControlador extends Controller
             exit;
         }
     }
+    /**
+     * Summary of asegurarSesionOperario
+     * @return void
+     */
     function asegurarSesionOperario()
     {
         $this->asegurarSesion();
@@ -221,6 +284,11 @@ class TareaControlador extends Controller
             exit;
         }
     }
+    /**
+     * Summary of mostrarCompletarTarea
+     * @param mixed $id
+     * @return \Illuminate\Contracts\View\View
+     */
     function mostrarCompletarTarea($id)
     {
         $this->asegurarSesionOperario();
@@ -243,6 +311,12 @@ class TareaControlador extends Controller
             'barraLateral' => 'barraLateralVolver',
         ]);
     }
+    /**
+     * Summary of procesarCompletarTarea
+     * @param Request $request
+     * @param mixed $id
+     * @return never
+     */
     function procesarCompletarTarea(Request $request, $id)
     {
         $this->asegurarSesionOperario();
@@ -296,6 +370,11 @@ class TareaControlador extends Controller
         header('Location: ' . route('tareas.index'));
         exit;
     }
+    /**
+     * Summary of descargarFichero
+     * @param mixed $id
+     * @return \Symfony\Component\HttpFoundation\BinaryFileResponse
+     */
     function descargarFichero($id)
     {
         $this->asegurarSesion();
@@ -312,6 +391,12 @@ class TareaControlador extends Controller
         }
         return response()->download($ruta, $tarea->fichero_resumen);
     }
+    /**
+     * Summary of verFoto
+     * @param mixed $id
+     * @param mixed $nombre
+     * @return \Symfony\Component\HttpFoundation\BinaryFileResponse
+     */
     function verFoto($id, $nombre)
     {
         $this->asegurarSesion();

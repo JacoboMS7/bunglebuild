@@ -6,8 +6,15 @@ use Illuminate\Http\Request;
 use App\Models\Usuario;
 require_once app_path('Validacion/validarUsuario.php');
 
+/**
+ * Summary of UsuarioControlador
+ */
 class UsuarioControlador extends Controller
 {
+    /**
+     * Summary of asegurarSesionAdmin
+     * @return void
+     */
     function asegurarSesionAdmin()
     {
         if (session_status() === PHP_SESSION_NONE) {
@@ -22,7 +29,11 @@ class UsuarioControlador extends Controller
             exit;
         }
     }
-
+    /**
+     * Summary of listarUsuarios
+     * @param Request $request
+     * @return \Illuminate\Contracts\View\View
+     */
     function listarUsuarios(Request $request)
     {
         $this->asegurarSesionAdmin();
@@ -33,6 +44,10 @@ class UsuarioControlador extends Controller
             'barraLateral' => 'barraLateralUsuarios',
         ]);
     }
+    /**
+     * Summary of mostrarFormularioCrear
+     * @return \Illuminate\Contracts\View\View
+     */
     function mostrarFormularioCrear()
     {
         $this->asegurarSesionAdmin();
@@ -51,7 +66,11 @@ class UsuarioControlador extends Controller
             'barraLateral' => 'barraLateralUsuarios',
         ]);
     }
-
+    /**
+     * Summary of procesarCrearUsuario
+     * @param Request $request
+     * @return never
+     */
     function procesarCrearUsuario(Request $request)
     {
         $this->asegurarSesionAdmin();
@@ -77,6 +96,11 @@ class UsuarioControlador extends Controller
         header('Location: ' . route('usuarios.index'));
         exit;
     }
+    /**
+     * Summary of mostrarConfirmarBorrarUsuario
+     * @param mixed $id
+     * @return \Illuminate\Contracts\View\View
+     */
     function mostrarConfirmarBorrarUsuario($id)
     {
         $this->asegurarSesionAdmin();
@@ -91,6 +115,11 @@ class UsuarioControlador extends Controller
             'bloqueo' => $id === (int) $_SESSION['usuario_id'],
         ]);
     }
+    /**
+     * Summary of procesarBorrarUsuario
+     * @param int $id
+     * @return never
+     */
     function procesarBorrarUsuario(int $id)
     {
         $this->asegurarSesionAdmin();
@@ -100,6 +129,11 @@ class UsuarioControlador extends Controller
         header('Location: ' . route('usuarios.index'));
         exit;
     }
+    /**
+     * Summary of mostrarFormularioEditarUsuario
+     * @param mixed $id
+     * @return \Illuminate\Contracts\View\View
+     */
     function mostrarFormularioEditarUsuario($id)
     {
         $this->asegurarSesionAdmin();
@@ -122,6 +156,12 @@ class UsuarioControlador extends Controller
             'barraLateral' => 'barraLateralVolverUsuarios',
         ]);
     }
+    /**
+     * Summary of procesarEditarUsuario
+     * @param Request $request
+     * @param mixed $id
+     * @return never
+     */
     function procesarEditarUsuario(Request $request, $id)
     {
         $this->asegurarSesionAdmin();

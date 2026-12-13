@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * Summary of validarFormularioNuevoUsuario
+ * @param mixed $datos
+ * @param mixed $usernameExiste
+ * @return array{errores: string[], validado: bool}
+ */
 function validarFormularioNuevoUsuario($datos, $usernameExiste)
 {
     $errores = [];
@@ -32,6 +38,12 @@ function validarFormularioNuevoUsuario($datos, $usernameExiste)
         'errores' => $errores,
     ];
 }
+/**
+ * Summary of validarFormularioEditarUsuario
+ * @param mixed $datos
+ * @param mixed $usernameExisteOtro
+ * @return array{errores: string[], validado: bool}
+ */
 function validarFormularioEditarUsuario($datos, $usernameExisteOtro)
 {
     $errores = [];

@@ -3,10 +3,24 @@ namespace App\Models;
 
 use PDO;
 
+/**
+ * Summary of AccesoDB
+ */
 class AccesoDB
 {
+    /**
+     * Summary of pdo
+     * @var PDO
+     */
     private PDO $pdo;
+    /**
+     * Summary of instancia
+     * @var 
+     */
     private static ?AccesoDB $instancia = null;
+    /**
+     * Summary of __construct
+     */
     private function __construct()
     {
         $host = getenv('DB_HOST');
@@ -20,7 +34,10 @@ class AccesoDB
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_OBJ,
         ]);
     }
-
+    /**
+     * Summary of getInstance
+     * @return AccesoDB|null
+     */
     public static function getInstance(): AccesoDB
     {
         if (self::$instancia === null) {
@@ -28,13 +45,26 @@ class AccesoDB
         }
         return self::$instancia;
     }
+    /**
+     * Summary of conexion
+     * @return PDO
+     */
     public function conexion(): PDO
     {
         return $this->pdo;
     }
+    /**
+     * Summary of __clone
+     * @return void
+     */
     private function __clone()
     {
     }
+    /**
+     * Summary of __wakeup
+     * @throws \RuntimeException
+     * @return never
+     */
     public function __wakeup(): void
     {
         throw new \RuntimeException('wakeup de la clase de acceso a la bd');
