@@ -95,15 +95,10 @@ class TareaControlador extends Controller
             exit;
         }
         $modeloTarea->crear($valores);
-        header('Location: ' . route('tareas.exito'));
+        header('Location: ' . route('tareas.index'));
         exit;
     }
-    function tareaCreada()
-    {
-        $this->asegurarSesionAdmin();
-        return view('exito');
-    }
-    function mostrarConfirmarBorrar(int $id)
+    function mostrarConfirmarBorrar($id)
     {
         $this->asegurarSesionAdmin();
         $tarea = (new Tarea())->buscar($id);
@@ -117,7 +112,7 @@ class TareaControlador extends Controller
         ]);
     }
 
-    function procesarBorrarTarea(int $id)
+    function procesarBorrarTarea($id)
     {
         $this->asegurarSesionAdmin();
         (new Tarea())->eliminar($id);
@@ -138,7 +133,7 @@ class TareaControlador extends Controller
         return $valores;
     }
 
-    function mostrarFormularioModificar(int $id)
+    function mostrarFormularioModificar($id)
     {
         $this->asegurarSesionAdmin();
         $modeloTarea = new Tarea();
@@ -164,7 +159,7 @@ class TareaControlador extends Controller
         ]);
     }
 
-    function procesarModificarTarea(Request $request, int $id)
+    function procesarModificarTarea(Request $request, $id)
     {
         $this->asegurarSesionAdmin();
         $modeloTarea = new Tarea();
@@ -203,8 +198,132 @@ class TareaControlador extends Controller
         }
         return view('mostrarTarea', [
             'tarea' => $tarea,
+            'fotos' => $modeloTarea->listarFotos($id),
             'barraLateral' => 'barraLateralVolver',
         ]);
+    }
+    function asegurarSesion()
+    {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+        if (!isset($_SESSION['usuario_id'])) {
+            header('Location: ' . route('login.index'));
+            exit;
+        }
+    }
+    function asegurarSesionOperario()
+    {
+        $this->asegurarSesion();
+        if ($_SESSION['rol'] !== 'O') {
+            header('Location: ' . route('tareas.index'));
+            exit;
+        }
+    }
+    function mostrarCompletarTarea($id)
+    {
+        $this->asegurarSesionOperario();
+        $tarea = (new Tarea())->buscar($id);
+        if (!$tarea || $tarea->estado !== 'P') {
+            header('Location: ' . route('tareas.index'));
+            exit;
+        }
+        $valores = ['estado' => 'R', 'fecha_realizacion' => '', 'anotaciones_posteriores' => ''];
+        $errores = [];
+        if (isset($_SESSION['completar_tarea']) && $_SESSION['completar_tarea']['id'] === $id) {
+            $valores = $_SESSION['completar_tarea']['valores'];
+            $errores = $_SESSION['completar_tarea']['errores'];
+        }
+        unset($_SESSION['completar_tarea']);
+        return view('completarTarea', [
+            'tarea' => $tarea,
+            'valores' => $valores,
+            'errores' => $errores,
+            'barraLateral' => 'barraLateralVolver',
+        ]);
+    }
+    function procesarCompletarTarea(Request $request, $id)
+    {
+        $this->asegurarSesionOperario();
+        $modeloTarea = new Tarea();
+        $tarea = $modeloTarea->buscar($id);
+        if (!$tarea || $tarea->estado !== 'P') {
+            header('Location: ' . route('tareas.index'));
+            exit;
+        }
+        $valores = [
+            'estado' => trim((string) $request->input('estado', '')),
+            'fecha_realizacion' => trim((string) $request->input('fecha_realizacion', '')),
+            'anotaciones_posteriores' => trim((string) $request->input('anotaciones_posteriores', '')),
+        ];
+        $fichero = $_FILES['fichero_resumen'] ?? [
+            'name' => '',
+            'tmp_name' => '',
+            'error' => UPLOAD_ERR_NO_FILE,
+            'size' => 0,
+        ];
+        $fotos = isset($_FILES['fotos']) ? archivosMultiples($_FILES['fotos']) : [];
+        $resultado = validarFormularioCompletarTarea($valores, $fichero, $fotos);
+        if (!$resultado['validado']) {
+            $_SESSION['completar_tarea'] = [
+                'id' => $id,
+                'valores' => $valores,
+                'errores' => $resultado['errores'],
+            ];
+            header('Location: ' . route('tareas.completar', $id));
+            exit;
+        }
+        $carpeta = storage_path('app/private/tareas');
+        if (!is_dir($carpeta)) {
+            mkdir($carpeta, 0775, true);
+        }
+        $extension = strtolower(pathinfo($fichero['name'], PATHINFO_EXTENSION));
+        move_uploaded_file($fichero['tmp_name'], $carpeta . '/' . $id . '.' . $extension);
+        $valores['fichero_resumen'] = $fichero['name'];
+        $numero = 0;
+        foreach ($fotos as $foto) {
+            if ($foto['error'] === UPLOAD_ERR_NO_FILE) {
+                continue;
+            }
+            $numero++;
+            $extensionFoto = strtolower(pathinfo($foto['name'], PATHINFO_EXTENSION));
+            $nombre = $id . '_' . $numero . '.' . $extensionFoto;
+            move_uploaded_file($foto['tmp_name'], $carpeta . '/' . $nombre);
+            $modeloTarea->crearFoto($id, $nombre);
+        }
+        $modeloTarea->actualizarCompletar($id, $valores);
+        header('Location: ' . route('tareas.index'));
+        exit;
+    }
+    function descargarFichero($id)
+    {
+        $this->asegurarSesion();
+        $tarea = (new Tarea())->buscar($id);
+        if (!$tarea || empty($tarea->fichero_resumen)) {
+            http_response_code(404);
+            exit('Fichero no encontrado.');
+        }
+        $extension = strtolower(pathinfo($tarea->fichero_resumen, PATHINFO_EXTENSION));
+        $ruta = storage_path('app/private/tareas/' . $id . '.' . $extension);
+        if (!file_exists($ruta)) {
+            http_response_code(404);
+            exit('Fichero no encontrado.');
+        }
+        return response()->download($ruta, $tarea->fichero_resumen);
+    }
+    function verFoto($id, $nombre)
+    {
+        $this->asegurarSesion();
+        if (basename($nombre) !== $nombre || strpos($nombre, $id . '_') !== 0) {
+            http_response_code(404);
+            exit('Foto no encontrada.');
+        }
+        $ruta = storage_path('app/private/tareas/' . $nombre);
+        if (!file_exists($ruta)) {
+            http_response_code(404);
+            exit('Foto no encontrada.');
+        }
+        return response()->file($ruta);
     }
 }
 

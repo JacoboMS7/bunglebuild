@@ -2,7 +2,7 @@
 
 require_once __DIR__ . '/funcionesValidacion.php';
 
-function validarFormularioNuevaTarea(array $datos, array $provincias, array $operarios)
+function validarFormularioNuevaTarea($datos, $provincias, $operarios)
 {
     $errores = [];
     $nif = trim($datos['nif_cif'] ?? '');
@@ -94,7 +94,7 @@ function validarFormularioNuevaTarea(array $datos, array $provincias, array $ope
         'errores' => $errores,
     ];
 }
-function validarFormularioModificarTarea(array $datos, array $provincias, array $operarios): array
+function validarFormularioModificarTarea($datos, $provincias, $operarios)
 {
     $resultado = validarFormularioNuevaTarea($datos, $provincias, $operarios);
     $errores = $resultado['errores'];
@@ -106,6 +106,63 @@ function validarFormularioModificarTarea(array $datos, array $provincias, array 
     $anotacionesPosteriores = trim($datos['anotaciones_posteriores'] ?? '');
     if ($anotacionesPosteriores === '') {
         $errores['anotaciones_posteriores'] = 'Las anotaciones posteriores son obligatorias.';
+    }
+    return [
+        'validado' => count($errores) === 0,
+        'errores' => $errores,
+    ];
+}
+function validarFormularioCompletarTarea($datos, $fichero, $fotos)
+{
+    $errores = [];
+    $limite = 5 * 1024 * 1024;
+    $estado = trim($datos['estado'] ?? '');
+    if (!validarEstadoCompletar($estado)) {
+        $errores['estado'] = 'Elige Realizada o Cancelada.';
+    }
+    $fechaRealizacion = trim($datos['fecha_realizacion'] ?? '');
+    if ($fechaRealizacion === '') {
+        $errores['fecha_realizacion'] = 'La fecha de realización es obligatoria.';
+    } elseif (!validarFecha($fechaRealizacion)) {
+        $errores['fecha_realizacion'] = 'La fecha debe tener formato aaaa-mm-dd y ser válida.';
+    }
+    if (trim($datos['anotaciones_posteriores'] ?? '') === '') {
+        $errores['anotaciones_posteriores'] = 'Las anotaciones posteriores son obligatorias.';
+    }
+    if (!validarArchivo($fichero)) {
+        $errores['fichero_resumen'] = 'Debes adjuntar el fichero resumen.';
+    } elseif (!in_array(strtolower(pathinfo($fichero['name'], PATHINFO_EXTENSION)), ['pdf', 'doc', 'docx', 'txt'], true)) {
+        $errores['fichero_resumen'] = 'El fichero debe ser PDF, DOC, DOCX o TXT.';
+    } elseif ($fichero['size'] > $limite) {
+        $errores['fichero_resumen'] = 'El fichero no puede superar 5 MB.';
+    }
+    $fotosSubidas = [];
+    foreach ($fotos as $foto) {
+        if ($foto['error'] !== UPLOAD_ERR_NO_FILE) {
+            $fotosSubidas[] = $foto;
+        }
+    }
+    if (count($fotosSubidas) === 0) {
+        $errores['fotos'] = 'Debes adjuntar al menos una foto.';
+    } else {
+        foreach ($fotosSubidas as $foto) {
+            if (!validarArchivo($foto)) {
+                $errores['fotos'] = 'Una de las fotos no se ha subido correctamente.';
+                break;
+            }
+            if (!in_array(strtolower(pathinfo($foto['name'], PATHINFO_EXTENSION)), ['jpg', 'jpeg', 'png'], true)) {
+                $errores['fotos'] = 'Las fotos deben ser JPG o PNG.';
+                break;
+            }
+            if ($foto['size'] > $limite) {
+                $errores['fotos'] = 'Cada foto no puede superar 5 MB.';
+                break;
+            }
+            if (@getimagesize($foto['tmp_name']) === false) {
+                $errores['fotos'] = 'Uno de los ficheros no es una imagen válida.';
+                break;
+            }
+        }
     }
     return [
         'validado' => count($errores) === 0,
