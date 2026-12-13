@@ -14,6 +14,7 @@
     @endif
     <span>
         <form method="GET" action="{{ route('tareas.index') }}">
+            @csrf
             @if ($soloPendientes)
                 <input type="hidden" name="pendientes" value="1">
             @endif

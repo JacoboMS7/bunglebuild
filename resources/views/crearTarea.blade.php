@@ -20,6 +20,7 @@
     @endif
 
     <form action="{{ route('tareas.guardar') }}" method="POST">
+        @csrf
         <div>
             <label>NIF/CIF</label>
             <input type="text" id="nif_cif" name="nif_cif" value="{{ $valores['nif_cif'] }}">

@@ -1,0 +1,40 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: laravel_app
+    ports:
+      - "8000:80"
+    volumes:
+      - .:/var/www/html
+      - ./.env.docker:/var/www/html/.env
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - laravel_net
+
+  db:
+    image: mysql:8.0
+    container_name: laravel_mysql
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_DATABASE: bunglebuild
+      MYSQL_ROOT_PASSWORD: "M@risma.25"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pM@risma.25"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - laravel_net
+
+volumes:
+  mysql_data:
+
+networks:
+  laravel_net:
