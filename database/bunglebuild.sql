@@ -4,7 +4,8 @@ CREATE TABLE
         username VARCHAR(30) NOT NULL UNIQUE,
         password VARCHAR(255) NOT NULL,
         nombre VARCHAR(100) NOT NULL,
-        rol CHAR(1) NOT NULL
+        rol CHAR(1) NOT NULL,
+        activo TINYINT(1) NOT NULL DEFAULT 1
     );
 
 CREATE TABLE
