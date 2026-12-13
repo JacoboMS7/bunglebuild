@@ -12,6 +12,7 @@
     <div class="container" style="max-width: 360px;">
         <h1 class="h4 mb-4 text-center">Gestión de tareas</h1>
         <form action="{{ route('login.submit') }}" method="POST">
+            @csrf
             <div class="mb-3">
                 <label for="username" class="form-label">Usuario</label>
                 <input type="text" id="username" name="username" class="form-control" value="{{ $username ?? '' }}">

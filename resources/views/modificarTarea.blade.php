@@ -20,6 +20,7 @@
     @endif
     <p><strong>Fecha de creación:</strong> {{ $tarea->fecha_creacion }}</p>
     <form action="{{ route('tareas.modificar.procesar', $tarea->id) }}" method="POST">
+        @csrf
         <div>
             <label>NIF/CIF</label>
             <input type="text" id="nif_cif" name="nif_cif" value="{{ $valores['nif_cif'] }}">

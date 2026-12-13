@@ -16,6 +16,7 @@
     </table>
 
     <form method="POST" action="{{ route('tareas.borrar.procesar', $tarea->id) }}">
+        @csrf
         <button type="submit">Sí, borrar</button>
     </form>
 
