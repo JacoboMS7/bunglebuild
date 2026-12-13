@@ -64,7 +64,7 @@ class Tarea
         return $stm->fetchAll(PDO::FETCH_OBJ);
     }
 
-    function crear(array $datos)
+    function crear($datos)
     {
         $pdo = AccesoDB::getInstance()->conexion();
         $sql = "INSERT INTO tareas (
@@ -114,7 +114,7 @@ class Tarea
 
         return $stm->execute();
     }
-    function buscar(int $id)
+    function buscar($id)
     {
         $pdo = AccesoDB::getInstance()->conexion();
         $stm = $pdo->prepare("SELECT * FROM tareas WHERE id = :id");
@@ -123,14 +123,14 @@ class Tarea
         return $stm->fetch(PDO::FETCH_OBJ);
     }
 
-    function eliminar(int $id)
+    function eliminar($id)
     {
         $pdo = AccesoDB::getInstance()->conexion();
         $stm = $pdo->prepare("DELETE FROM tareas WHERE id = :id");
         $stm->bindValue(':id', $id, PDO::PARAM_INT);
         return $stm->execute();
     }
-    function actualizar(int $id, array $datos)
+    function actualizar($id, $datos)
     {
         $pdo = AccesoDB::getInstance()->conexion();
         $sql = "UPDATE tareas SET
@@ -167,4 +167,38 @@ class Tarea
         $stm->bindValue(':id', $id, PDO::PARAM_INT);
         return $stm->execute();
     }
+    function actualizarCompletar($id, $datos)
+    {
+        $pdo = AccesoDB::getInstance()->conexion();
+        $sql = "UPDATE tareas SET
+            estado = :estado,
+            fecha_realizacion = :fecha_realizacion,
+            anotaciones_posteriores = :anotaciones_posteriores,
+            fichero_resumen = :fichero_resumen
+        WHERE id = :id";
+        $stm = $pdo->prepare($sql);
+        $stm->bindValue(':estado', $datos['estado'], PDO::PARAM_STR);
+        $stm->bindValue(':fecha_realizacion', $datos['fecha_realizacion'], PDO::PARAM_STR);
+        $stm->bindValue(':anotaciones_posteriores', $datos['anotaciones_posteriores'], PDO::PARAM_STR);
+        $stm->bindValue(':fichero_resumen', $datos['fichero_resumen'], PDO::PARAM_STR);
+        $stm->bindValue(':id', $id, PDO::PARAM_INT);
+        return $stm->execute();
+    }
+    function listarFotos($tareaId)
+    {
+        $pdo = AccesoDB::getInstance()->conexion();
+        $stm = $pdo->prepare("SELECT * FROM fotos_tarea WHERE tarea_id = :tarea_id ORDER BY id ASC");
+        $stm->bindValue(':tarea_id', $tareaId, PDO::PARAM_INT);
+        $stm->execute();
+        return $stm->fetchAll(PDO::FETCH_OBJ);
+    }
+    function crearFoto($tareaId, $nombreFichero)
+    {
+        $pdo = AccesoDB::getInstance()->conexion();
+        $stm = $pdo->prepare("INSERT INTO fotos_tarea (tarea_id, nombre_fichero) VALUES (:tarea_id, :nombre_fichero)");
+        $stm->bindValue(':tarea_id', $tareaId, PDO::PARAM_INT);
+        $stm->bindValue(':nombre_fichero', $nombreFichero, PDO::PARAM_STR);
+        return $stm->execute();
+    }
+    
 }

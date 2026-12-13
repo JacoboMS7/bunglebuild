@@ -34,21 +34,21 @@ class Usuario extends Model
         $stm->execute(["id" => $id]);
         return $stm->fetch(PDO::FETCH_OBJ);
     }
-    function listarTodos(int $porPagina, int $pagina)
+    function listarTodos($porPagina, $pagina)
     {
         return $this->newQuery()
             ->orderBy('nombre')
             ->paginate($porPagina, ['*'], 'pagina', $pagina);
     }
-    function crearUsuario(array $datos)
+    function crearUsuario($datos)
     {
         return $this->newQuery()->create($datos);
     }
-    function existeUsername(string $username): bool
+    function existeUsername($username)
     {
         return $this->newQuery()->where('username', $username)->exists();
     }
-    function eliminar(int $id)
+    function eliminar($id)
     {
         return $this->newQuery()->where('id', $id)->delete();
     }

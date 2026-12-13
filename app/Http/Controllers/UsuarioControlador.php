@@ -77,7 +77,7 @@ class UsuarioControlador extends Controller
         header('Location: ' . route('usuarios.index'));
         exit;
     }
-    function mostrarConfirmarBorrarUsuario(int $id)
+    function mostrarConfirmarBorrarUsuario($id)
     {
         $this->asegurarSesionAdmin();
         $usuario = (new Usuario())->buscarPorID($id);
@@ -90,7 +90,7 @@ class UsuarioControlador extends Controller
             'barraLateral' => 'barraLateralVolverUsuarios',
         ]);
     }
-    function procesarBorrarUsuario(int $id)
+    function procesarBorrarUsuario($id)
     {
         $this->asegurarSesionAdmin();
         (new Usuario())->eliminar($id);
@@ -119,7 +119,7 @@ class UsuarioControlador extends Controller
             'barraLateral' => 'barraLateralVolverUsuarios',
         ]);
     }
-    function procesarEditarUsuario(Request $request, int $id)
+    function procesarEditarUsuario(Request $request, $id)
     {
         $this->asegurarSesionAdmin();
         $modeloUsuario = new Usuario();

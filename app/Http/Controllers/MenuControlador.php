@@ -2,9 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-
-// NUEVO: menú de inicio del administrador
 class MenuControlador extends Controller
 {
     function mostrarMenu()

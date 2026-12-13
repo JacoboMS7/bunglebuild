@@ -16,7 +16,20 @@
                 <tr>
                     <td>{{ $tarea->id }}</td>
                     <td>{{ $tarea->descripcion }}</td>
-                    <td>{{ $tarea->estado }}</td>
+                    @switch($tarea->estado)
+                        @case('P')
+                        <td>Pendiente</td>
+                        @break
+                        @case('B')
+                        <td>Esperando a ser aprobada</td>
+                        @break
+                        @case('R')
+                        <td>Realizada</td>
+                        @break
+                        @case('C')
+                        <td>Cancelada</td>
+                        @break
+                    @endswitch
                     <td>
                         <a href="{{ route('tareas.mostrar', $tarea->id) }}">Ver</a>
                         @if ($_SESSION['rol'] === 'A')
