@@ -34,6 +34,7 @@ class LoginControlador extends Controller
         $_SESSION['usuario_id'] = $loginCorrecto->id;
         $_SESSION['usuario_nombre'] = $loginCorrecto->nombre;
         $_SESSION['rol'] = $loginCorrecto->rol;
+        $_SESSION['hora_inicio'] = date('H:i:s');
         $duracion = 60 * 60 * 24 * 3;
         setcookie('usuario_recordado', $usuario, time() + $duracion, '/');
         if ($recuerdame) {
@@ -54,6 +55,7 @@ class LoginControlador extends Controller
                 $_SESSION['usuario_id'] = $usuario->id;
                 $_SESSION['usuario_nombre'] = $usuario->nombre;
                 $_SESSION['rol'] = $usuario->rol;
+                $_SESSION['hora_inicio'] = date('H:i:s');
                 return true;
             }
         }
