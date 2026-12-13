@@ -4,8 +4,19 @@ namespace App\Models;
 
 use PDO;
 
+/**
+ * Summary of Tarea
+ */
 class Tarea
 {
+    /**
+     * Summary of listar
+     * @param mixed $pagina
+     * @param mixed $porPagina
+     * @param mixed $soloPendientes
+     * @param mixed $descripcion
+     * @return array
+     */
     function listar($pagina, $porPagina, $soloPendientes, $descripcion)
     {
         $condiciones = [];
@@ -31,6 +42,12 @@ class Tarea
         $stm->execute();
         return $stm->fetchAll(PDO::FETCH_OBJ);
     }
+    /**
+     * Summary of contar
+     * @param mixed $soloPendientes
+     * @param mixed $descripcion
+     * @return int
+     */
     function contar($soloPendientes, $descripcion)
     {
         $condiciones = [];
@@ -48,6 +65,10 @@ class Tarea
         $stm->execute();
         return (int) $stm->fetchColumn();
     }
+    /**
+     * Summary of obtenerProvincias
+     * @return array
+     */
     function obtenerProvincias()
     {
         $pdo = AccesoDB::getInstance()->conexion();
@@ -55,7 +76,10 @@ class Tarea
         $stm->execute();
         return $stm->fetchAll(PDO::FETCH_OBJ);
     }
-
+    /**
+     * Summary of obtenerOperarios
+     * @return array
+     */
     function obtenerOperarios()
     {
         $pdo = AccesoDB::getInstance()->conexion();
@@ -63,7 +87,11 @@ class Tarea
         $stm->execute();
         return $stm->fetchAll(PDO::FETCH_OBJ);
     }
-
+    /**
+     * Summary of crear
+     * @param mixed $datos
+     * @return bool
+     */
     function crear($datos)
     {
         $pdo = AccesoDB::getInstance()->conexion();
@@ -114,6 +142,10 @@ class Tarea
 
         return $stm->execute();
     }
+    /**
+     * Summary of buscar
+     * @param mixed $id
+     */
     function buscar($id)
     {
         $pdo = AccesoDB::getInstance()->conexion();
@@ -122,7 +154,11 @@ class Tarea
         $stm->execute();
         return $stm->fetch(PDO::FETCH_OBJ);
     }
-
+    /**
+     * Summary of eliminar
+     * @param mixed $id
+     * @return bool
+     */
     function eliminar($id)
     {
         $pdo = AccesoDB::getInstance()->conexion();
@@ -130,6 +166,12 @@ class Tarea
         $stm->bindValue(':id', $id, PDO::PARAM_INT);
         return $stm->execute();
     }
+    /**
+     * Summary of actualizar
+     * @param mixed $id
+     * @param mixed $datos
+     * @return bool
+     */
     function actualizar($id, $datos)
     {
         $pdo = AccesoDB::getInstance()->conexion();
@@ -167,6 +209,12 @@ class Tarea
         $stm->bindValue(':id', $id, PDO::PARAM_INT);
         return $stm->execute();
     }
+    /**
+     * Summary of actualizarCompletar
+     * @param mixed $id
+     * @param mixed $datos
+     * @return bool
+     */
     function actualizarCompletar($id, $datos)
     {
         $pdo = AccesoDB::getInstance()->conexion();
@@ -184,6 +232,11 @@ class Tarea
         $stm->bindValue(':id', $id, PDO::PARAM_INT);
         return $stm->execute();
     }
+    /**
+     * Summary of listarFotos
+     * @param mixed $tareaId
+     * @return array
+     */
     function listarFotos($tareaId)
     {
         $pdo = AccesoDB::getInstance()->conexion();
@@ -192,6 +245,12 @@ class Tarea
         $stm->execute();
         return $stm->fetchAll(PDO::FETCH_OBJ);
     }
+    /**
+     * Summary of crearFoto
+     * @param mixed $tareaId
+     * @param mixed $nombreFichero
+     * @return bool
+     */
     function crearFoto($tareaId, $nombreFichero)
     {
         $pdo = AccesoDB::getInstance()->conexion();

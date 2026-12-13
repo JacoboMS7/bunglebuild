@@ -4,9 +4,15 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Usuario;
-
+/**
+ * Summary of LoginControlador
+ */
 class LoginControlador extends Controller
 {
+    /**
+     * Summary of mostrarFormulario
+     * @return \Illuminate\Contracts\View\View
+     */
     function mostrarFormulario()
     {
         session_start();
@@ -16,6 +22,11 @@ class LoginControlador extends Controller
         }
         return view('login', ['username' => $_COOKIE['usuario_recordado'] ?? '']);
     }
+    /**
+     * Summary of login
+     * @param Request $request
+     * @return never
+     */
     function login(Request $request)
     {
         session_start();
@@ -46,6 +57,10 @@ class LoginControlador extends Controller
         header('Location: ' . $this->destinoSegunRol());
         exit;
     }
+    /**
+     * Summary of restaurarSesion
+     * @return bool
+     */
     function restaurarSesion()
     {
         if (!isset($_SESSION['usuario_id']) && isset($_COOKIE['loginCookie'])) {
@@ -61,6 +76,10 @@ class LoginControlador extends Controller
         }
         return isset($_SESSION['usuario_id']);
     }
+    /**
+     * Summary of logout
+     * @return never
+     */
     function logout()
     {
         session_start();
@@ -70,6 +89,10 @@ class LoginControlador extends Controller
         header('Location: ' . route('login.index'));
         exit;
     }
+    /**
+     * Summary of destinoSegunRol
+     * @return string
+     */
     function destinoSegunRol()
     {
         return $_SESSION['rol'] === 'A' ? route('menu') : route('tareas.index');

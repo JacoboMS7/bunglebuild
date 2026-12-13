@@ -2,8 +2,15 @@
 
 namespace App\Http\Controllers;
 
+/**
+ * Summary of MenuControlador
+ */
 class MenuControlador extends Controller
 {
+    /**
+     * Summary of mostrarMenu
+     * @return \Illuminate\Contracts\View\View
+     */
     function mostrarMenu()
     {
         if (session_status() === PHP_SESSION_NONE) {

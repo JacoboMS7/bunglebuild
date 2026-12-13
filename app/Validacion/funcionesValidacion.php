@@ -1,5 +1,7 @@
 <?php
-
+/**
+ * @var mixed
+ */
 $letrasMinusculas = [
     'a',
     'b',
@@ -28,7 +30,9 @@ $letrasMinusculas = [
     'y',
     'z'
 ];
-
+/**
+ * @var mixed
+ */
 $letrasMayusculas = [
     'A',
     'B',
@@ -57,11 +61,17 @@ $letrasMayusculas = [
     'Y',
     'Z'
 ];
-
+/**
+ * @var mixed
+ */
 $numeros = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
-
+/**
+ * @var mixed
+ */
 $separadoresDireccion = [' ', ',', '.', '-', '/', 'º', 'ª'];
-
+/**
+ * @var mixed
+ */
 $caracteresEspanol = [
     'ñ',
     'á',
@@ -86,7 +96,9 @@ $caracteresEspanol = [
     'Ò',
     'Ç'
 ];
-
+/**
+ * @var mixed
+ */
 $provincias = [
     '01' => 'Álava',
     '02' => 'Albacete',
@@ -147,6 +159,11 @@ $GLOBALS['numeros'] = $numeros;
 $GLOBALS['separadoresDireccion'] = $separadoresDireccion;
 $GLOBALS['caracteresEspanol'] = $caracteresEspanol;
 $GLOBALS['provincias'] = $provincias;
+/**
+ * Summary of validarDniCifNie
+ * @param mixed $dni
+ * @return bool
+ */
 function validarDniCifNie($dni)
 {
     $dni = trim($dni);
@@ -195,7 +212,11 @@ function validarDniCifNie($dni)
 
     return false;
 }
-
+/**
+ * Summary of validarTelefono
+ * @param mixed $telefono
+ * @return bool
+ */
 function validarTelefono($telefono)
 {
     $separadores = [' ', '-', '.'];
@@ -215,7 +236,11 @@ function validarTelefono($telefono)
     }
     return true;
 }
-
+/**
+ * Summary of validarEmail
+ * @param mixed $email
+ * @return bool
+ */
 function validarEmail($email)
 {
     $email = trim($email);
@@ -272,7 +297,11 @@ function validarEmail($email)
     }
     return true;
 }
-
+/**
+ * Summary of validarDireccion
+ * @param mixed $direccion
+ * @return bool
+ */
 function validarDireccion($direccion)
 {
     $direccion = trim($direccion);
@@ -296,7 +325,11 @@ function validarDireccion($direccion)
     }
     return true;
 }
-
+/**
+ * Summary of validarPoblacion
+ * @param mixed $poblacion
+ * @return bool
+ */
 function validarPoblacion($poblacion)
 {
     $poblacion = trim($poblacion);
@@ -320,7 +353,11 @@ function validarPoblacion($poblacion)
     }
     return true;
 }
-
+/**
+ * Summary of validarEstado
+ * @param mixed $estado
+ * @return bool
+ */
 function validarEstado($estado)
 {
     $estadosValidos = ["B", "P", "R", "C"];
@@ -330,7 +367,11 @@ function validarEstado($estado)
     }
     return true;
 }
-
+/**
+ * Summary of validarProvincia
+ * @param mixed $codigo
+ * @return bool
+ */
 function validarProvincia($codigo)
 {
     global $provincias;
@@ -340,12 +381,21 @@ function validarProvincia($codigo)
     }
     return true;
 }
-
+/**
+ * Summary of validarProvinciaBD
+ * @param mixed $codigo
+ * @param array $codigosProvincias
+ * @return bool
+ */
 function validarProvinciaBD($codigo, array $codigosProvincias)
 {
     return in_array(trim($codigo), $codigosProvincias, true);
 }
-
+/**
+ * Summary of validarCodigoPostal
+ * @param mixed $codigoPostal
+ * @return bool
+ */
 function validarCodigoPostal($codigoPostal)
 {
     $codigoPostal = trim($codigoPostal);
@@ -354,7 +404,12 @@ function validarCodigoPostal($codigoPostal)
     }
     return true;
 }
-
+/**
+ * Summary of coincidePostalProvincia
+ * @param mixed $codigoPostal
+ * @param mixed $provincia
+ * @return bool
+ */
 function coincidePostalProvincia($codigoPostal, $provincia)
 {
     $codigoPostal = substr(trim($codigoPostal), 0, 2);
@@ -364,7 +419,11 @@ function coincidePostalProvincia($codigoPostal, $provincia)
     }
     return true;
 }
-
+/**
+ * Summary of validarFecha
+ * @param mixed $fecha
+ * @return bool
+ */
 function validarFecha($fecha)
 {
     global $numeros;
@@ -389,7 +448,11 @@ function validarFecha($fecha)
     }
     return true;
 }
-
+/**
+ * Summary of fechaPosteriorAHoy
+ * @param mixed $fecha
+ * @return bool
+ */
 function fechaPosteriorAHoy($fecha)
 {
     $fecha = trim($fecha);
@@ -398,7 +461,11 @@ function fechaPosteriorAHoy($fecha)
     }
     return $fecha > date('Y-m-d');
 }
-
+/**
+ * Summary of validarEstadoCompletar
+ * @param mixed $estado
+ * @return bool
+ */
 function validarEstadoCompletar($estado)
 {
     $estado = trim($estado);
@@ -407,7 +474,11 @@ function validarEstadoCompletar($estado)
     }
     return true;
 }
-
+/**
+ * Summary of validarArchivo
+ * @param mixed $archivo
+ * @return bool
+ */
 function validarArchivo($archivo)
 {
     if ($archivo['error'] !== UPLOAD_ERR_OK) {
@@ -415,7 +486,11 @@ function validarArchivo($archivo)
     }
     return true;
 }
-
+/**
+ * Summary of validarFoto
+ * @param mixed $archivo
+ * @return bool
+ */
 function validarFoto($archivo)
 {
     if (!validarArchivo($archivo)) {
@@ -426,7 +501,11 @@ function validarFoto($archivo)
     }
     return true;
 }
-
+/**
+ * Summary of archivosMultiples
+ * @param mixed $campo
+ * @return array{error: mixed, name: mixed, size: mixed, "tmp_name": mixed[]}
+ */
 function archivosMultiples($campo)
 {
     $lista = [];
