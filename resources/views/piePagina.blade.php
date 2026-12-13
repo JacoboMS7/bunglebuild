@@ -1,1 +1,1 @@
-<h2>PiePagina</h2>
+<p class="mb-0">Gestión BungleBuild</p>
